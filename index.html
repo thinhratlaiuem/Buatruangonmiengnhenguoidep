@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cục zàng ăn trưa có ngoan không 🐵</title>
+
+<style>
+body{
+    text-align:center;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ffd6e7,#ffe9a8);
+    overflow:hidden;
+    height:100vh;
+    margin:0;
+}
+
+h1{
+    margin-top:60px;
+    font-size:28px;
+}
+
+button{
+    padding:12px 30px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    margin:20px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+#yes{
+    background:#ff4d6d;
+    color:white;
+}
+
+#no{
+    background:#555;
+    color:white;
+    position:absolute;
+}
+
+#result{
+    display:none;
+    margin-top:40px;
+}
+
+/* Hoa lắc lư */
+.flower{
+    font-size:120px;
+    animation: sway 2s infinite ease-in-out;
+}
+
+@keyframes sway{
+    0%{transform:rotate(-10deg);}
+    50%{transform:rotate(10deg);}
+    100%{transform:rotate(-10deg);}
+}
+
+.message{
+    font-size:26px;
+    margin-top:20px;
+    font-weight:bold;
+}
+
+/* Pháo hoa */
+.firework{
+    position:absolute;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+    0%{transform:translate(0,0);opacity:1;}
+    100%{transform:translate(var(--x),var(--y));opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Cục zàng ăn trưa có ngoan không 🐵</h1>
+
+<button id="yes">A có 😼</button>
+<button id="no">B KHÔNG 😒</button>
+
+<div id="result">
+    <div class="flower">🌷</div>
+    <div class="message">Chúc em bé bữa trưa ngon miệng 💖</div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const result = document.getElementById("result");
+
+/* Nút B chạy loạn */
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 100);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+/* Khi bấm A */
+yesBtn.addEventListener("click", () => {
+    createFireworks();
+    result.style.display = "block";
+});
+
+/* Tạo pháo hoa */
+function createFireworks(){
+    for(let i=0;i<60;i++){
+        const firework = document.createElement("div");
+        firework.className = "firework";
+        firework.style.background = randomColor();
+        firework.style.left = "50%";
+        firework.style.top = "40%";
+
+        const angle = Math.random()*360;
+        const distance = Math.random()*200;
+        const x = Math.cos(angle)*distance + "px";
+        const y = Math.sin(angle)*distance + "px";
+        firework.style.setProperty("--x", x);
+        firework.style.setProperty("--y", y);
+
+        document.body.appendChild(firework);
+
+        setTimeout(()=>{firework.remove();},1000);
+    }
+}
+
+function randomColor(){
+    const colors = ["#ff4d6d","#ffbe0b","#3a86ff","#8338ec","#fb5607","#ff006e"];
+    return colors[Math.floor(Math.random()*colors.length)];
+}
+</script>
+
+</body>
+</html>
